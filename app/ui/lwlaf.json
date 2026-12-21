@@ -1,0 +1,35 @@
+{
+  "id": "dev.cascade.git",
+  "name": "Cascade Git",
+  "version": "0.1.0",
+  "entry": "index.html",
+  "web": ".",
+  "bundle": {
+    "mainBinaryName": "gitx-gui"
+  },
+  "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'",
+  "window": {
+    "title": "Cascade Git",
+    "width": 1280,
+    "height": 800,
+    "min_width": 760,
+    "min_height": 460,
+    "decorations": false
+  },
+  "capabilities": [
+    {
+      "identifier": "default",
+      "windows": [
+        "main"
+      ],
+      "permissions": [
+        "core:default",
+        "core:window:allow-start-dragging",
+        "core:window:allow-minimize",
+        "core:window:allow-toggle-maximize",
+        "core:window:allow-close",
+        "core:window:allow-is-maximized"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+[package]
+name = "git-repo"
+description = "The repo and revwalk and revparse part of git, split out so it builds on its own"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license = "BSD-3-Clause"
+
+[dependencies]
+anyhow.workspace = true
+git-index = { path = "../git-index" }
+git-object = { path = "../git-object" }
+git-pack = { path = "../git-pack" }
+git-refs = { path = "../git-refs" }

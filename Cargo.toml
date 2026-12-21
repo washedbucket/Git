@@ -1,0 +1,86 @@
+[workspace]
+resolver = "2"
+members = [
+    ".",
+    "crates/git-diff",
+    "crates/git-index",
+    "crates/git-object",
+    "crates/git-ops",
+    "crates/git-pack",
+    "crates/git-protocol",
+    "crates/git-refs",
+    "crates/git-remote",
+    "crates/git-repo",
+    "app",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.90"
+repository = "https://github.com/washedbucket/Git"
+
+[workspace.dependencies]
+anyhow = { package = "anyfault", path = "../Libs/crates/anyfault", version = "0.1.0" }
+chrono = { package = "timekeep", path = "../Libs/crates/timekeep", features = ["serde"] }
+serde = { package = "marshl", path = "../Libs/crates/marshl", features = ["derive"] }
+serde_json = { package = "marshl-json", path = "../Libs/crates/marshl-json" }
+tokio = { package = "awsync", path = "../Libs/crates/awsync" }
+url = { package = "waylink", path = "../Libs/crates/waylink" }
+extras = { path = "../Libs/crates/extras", version = "0.1.0" }
+netwrd = { path = "../Netwrd/net", version = "0.1.0" }
+
+[profile.release]
+# No debug info, debug assertions or overflow checks: the release defaults.
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = true
+
+[package]
+name = "git"
+description = "Git in pure Rust: objects, packs, the index, refs, status, diff, log, commits, branches, merges, and fetch, clone and push over smart HTTP"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license = "BSD-3-Clause"
+
+[lib]
+name = "git"
+path = "src/lib.rs"
+
+[[bin]]
+name = "gitx"
+path = "src/bin/gitx.rs"
+required-features = ["http"]
+
+[features]
+default = ["http", "mcp"]
+mcp = ["dep:serde_json"]
+http = ["dep:git-remote", "dep:netwrd", "dep:url", "dep:tokio"]
+
+[dependencies]
+git-object = { path = "crates/git-object" }
+git-pack = { path = "crates/git-pack" }
+git-refs = { path = "crates/git-refs" }
+git-index = { path = "crates/git-index" }
+git-repo = { path = "crates/git-repo" }
+git-diff = { path = "crates/git-diff" }
+git-ops = { path = "crates/git-ops" }
+git-protocol = { path = "crates/git-protocol" }
+git-remote = { path = "crates/git-remote", optional = true }
+netwrd = { workspace = true, optional = true }
+url = { workspace = true, optional = true }
+tokio = { workspace = true, optional = true }
+extras.workspace = true
+serde_json = { workspace = true, optional = true }
+anyhow.workspace = true
+chrono.workspace = true
+serde.workspace = true
+
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false

@@ -1,0 +1,40 @@
+<!doctype html>
+<!--
+The page shell. It holds the top bar, the message strip and an empty `main` that `app.js` fills.
+
+- `#open`: the Open folder button (native folder dialog).
+- `#where`: repository name, current branch, upstream and ahead and behind counts.
+- `#switcher`: drop-down of local branches; changing it switches branch. It is disabled with fewer than two branches.
+- `[data-remote]` buttons: Fetch, Pull and Push against `origin`.
+- `#note`: the result of the last action or its error (red). Hidden when empty.
+- `#body`: the three-column view.
+
+`app.js` is loaded as an ES module; there are no frameworks, inline scripts or remote files.
+-->
+
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cascade Git</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="look.css">
+</head>
+<body>
+<div id="app">
+  <header id="top" data-window-bar>
+    <button id="open" class="btn" title="Open a repository folder">Open folder</button>
+    <div id="where"></div>
+    <div class="grow" data-tauri-drag-region></div>
+    <select id="switcher" title="Switch branch" disabled></select>
+    <button class="btn" data-remote="fetch">Fetch</button>
+    <button class="btn" data-remote="pull">Pull</button>
+    <button class="btn" data-remote="push">Push</button>
+  </header>
+  <div id="note" hidden></div>
+  <main id="body"></main>
+</div>
+<script src="winctl.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

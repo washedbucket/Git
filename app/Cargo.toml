@@ -1,0 +1,21 @@
+[package]
+name = "git-app"
+description = "Cascade Git: a standalone desktop app for the git library"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license = "BSD-3-Clause"
+
+[[bin]]
+name = "gitx-gui"
+path = "src/main.rs"
+
+[dependencies]
+git-lib = { package = "git", path = ".." }
+netwrd.workspace = true
+tokio.workspace = true
+lwlaf = { path = "../../LwLaF/lwlaf" }
+serde.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true

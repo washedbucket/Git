@@ -1,0 +1,17 @@
+[package]
+name = "git-ops"
+description = "The status and ops and merge part of git, split out so it builds on its own"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license = "BSD-3-Clause"
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+git-diff = { path = "../git-diff" }
+git-index = { path = "../git-index" }
+git-object = { path = "../git-object" }
+git-refs = { path = "../git-refs" }
+git-repo = { path = "../git-repo" }
